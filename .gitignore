@@ -1,0 +1,16 @@
+node_modules/
+.build/
+__pycache__/
+*.pyc
+.DS_Store
+template/out/
+template/.remotion/
+refs/
+
+.env
+.env.*
+*.pem
+*.key
+*.mp4
+*.mov
+*.webm
