@@ -4,6 +4,24 @@
 
 # xiaoyu
 
+## 快速安装到 Codex
+
+复制下面这句话给 Codex：
+
+> 请从 https://github.com/cells02/xiaoyu 安装仓库根目录的 Skill，名称为 xiaoyu。安装后检查依赖，先不要调用收费服务。
+
+也可以在 Git Bash、macOS 或 Linux 终端执行以下命令。若已有同名目录，请先备份本地修改。
+
+```bash
+git clone https://github.com/cells02/xiaoyu.git ~/.codex/skills/xiaoyu
+```
+
+重新打开 Codex 后试试：“调用 xiaoyu，给初学者做一条 60 秒横屏视频，讲清楚城市为什么会有热岛效应。先给我三个选题角度。”
+
+安装 Skill 后还需按下文准备视频制作环境。外部服务使用自己的账号和密钥，切勿把密钥写进仓库。
+
+## 项目来源与改动
+
 基于 [xiaopu-ai/xiaopu-motion-generator](https://github.com/xiaopu-ai/xiaopu-motion-generator) (d361f2e) 的定制版，保留原作者署名和 MIT 许可。
 
 第 4 步从 Pexels 选择实景视频，第 5 步按口播设计分层动效，第 6 步审核带声小样。详见[选材和动效规范](references/pexels-motion.md)。下方示例图来自上游项目。
@@ -160,7 +178,7 @@ xiaoyu/
 最省事的办法：把仓库链接丢给你的 agent。
 
 ```
-把 <本仓库的 HTTPS 地址> 装成你的 skill,然后按 README 把环境装好。
+把 https://github.com/cells02/xiaoyu 装成你的 skill,然后按 README 把环境装好。
 ```
 
 装好以后对它说「用 xiaoyu 做一条讲 XX 的视频」就开工了。
@@ -173,19 +191,19 @@ xiaoyu/
 **Claude Code 插件市场**
 
 ```bash
-claude plugin marketplace add <GitHub用户名>/xiaoyu
+claude plugin marketplace add cells02/xiaoyu
 ```
 
 ```bash
 claude plugin install xiaoyu@xiaoyu
 ```
 
-会话里也可以用 `/plugin install xiaoyu --marketplace <GitHub用户名>/xiaoyu`（Claude Code 2.1.275 起）。
+会话里也可以用 `/plugin install xiaoyu --marketplace cells02/xiaoyu`（Claude Code 2.1.275 起）。
 
 **npx skills**（支持大多数主流 Agent，装的时候选）
 
 ```bash
-npx skills add <GitHub用户名>/xiaoyu
+npx skills add cells02/xiaoyu
 ```
 
 **手动**：把整个目录放到你的 agent 读 skill 的地方。下面是几个常见的例子，别的 Agent 看它自己的文档（很多都认 `.agents/skills/`）。
@@ -197,7 +215,7 @@ npx skills add <GitHub用户名>/xiaoyu
 | DeepSeek Harness | `.dsh/skills/` 或 `.agents/skills/` | `~/.dsh/skills/` 或 `~/.agents/skills/` |
 
 ```bash
-git clone <本仓库的 HTTPS 地址> ~/.claude/skills/xiaoyu
+git clone https://github.com/cells02/xiaoyu ~/.claude/skills/xiaoyu
 ```
 
 **建议一起装** Remotion 官方的 skill（[remotion-dev/skills](https://github.com/remotion-dev/skills)）。它教 agent 写对 Remotion 的 API；这个 skill 管的是流程、审美规矩和效果库，两者不重复。

@@ -12,5 +12,7 @@
     "explainer",
     "tts",
     "motion-graphics"
-  ]
+  ],
+  "repository": "https://github.com/cells02/xiaoyu",
+  "homepage": "https://github.com/cells02/xiaoyu"
 }
