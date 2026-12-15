@@ -87,7 +87,7 @@ export const TitleFX: React.FC<{
   texSize?: number;
   fill?: string;
   edge?: number;
-}> = ({ text, x, y, size, preset = "cream", font = `"${FONT_FAMILIES.serif}", serif`, weight = 900, sx = 0.66, rot = 0, depth = 10, glow = 1, shine, ls = 0, opacity = 1, blur = 0, light = -35, ghost, fat = 0, tex: texOverride, texBlend, texOpacity, texSize, fill, edge = 0 }) => {
+}> = ({ text, x, y, size, preset = "cream", font = `"${FONT_FAMILIES.serif}", serif`, weight = 900, sx = 0.66, rot = 0, depth = 10, glow = 0, shine, ls = 0, opacity = 1, blur = 0, light = -35, ghost, fat = 0, tex: texOverride, texBlend, texOpacity, texSize, fill, edge = 0 }) => {
   const L0 = LOOK[preset];
   const L: Look = { ...L0, tex: texOverride ?? L0.tex, texBlend: texBlend ?? L0.texBlend, texOpacity: texOpacity ?? L0.texOpacity, fill: fill ?? L0.fill };
   const thick = (c: string): React.CSSProperties => (fat ? { WebkitTextStroke: `${fat}px ${c}` } : {});

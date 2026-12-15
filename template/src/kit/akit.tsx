@@ -171,9 +171,11 @@ export const HudA: React.FC<{ f?: number; stage?: string; fps?: number }> = ({ f
 export type SubtitleCue = { from: number; to: number; text: string };
 
 /** 帧区间为 [from,to)；cues 可直接传入 data.ts 的 CUES。Sequence 内可用 frame 显式传全局帧。 */
+export const ShotOwnsNoCaptions = React.createContext(false);
 export const SubsA: React.FC<{ cues: readonly SubtitleCue[]; frame?: number; bottom?: number; fontSize?: number; style?: React.CSSProperties }> = ({ cues, frame, bottom = 62, fontSize = 44, style }) => {
   const current = useCurrentFrame();
   const f = frame ?? current;
+  if (React.useContext(ShotOwnsNoCaptions)) return null;
   const active = cues.find((item) => f >= item.from && f < item.to);
   if (!active) return null;
   return <div style={{ position: "absolute", left: "5%", right: "5%", bottom, textAlign: "center", font: `700 ${fontSize}px/1.25 ${FONT.sans}`, letterSpacing: 1, color: "#FFFFFF", textShadow: "0 2px 12px rgba(0,0,0,.9), 0 0 3px rgba(0,0,0,.9)", pointerEvents: "none", ...style }}>{active.text}</div>;

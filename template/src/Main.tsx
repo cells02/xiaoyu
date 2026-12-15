@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { CUES, SEGMENTS } from "./data";
-import { SubsA } from "./kit/akit";
+import { SubsA, ShotOwnsNoCaptions } from "./kit/akit";
 import { SHOTS } from "./shots";
 
 export type SfxEvent = {
@@ -47,7 +47,7 @@ export const Main: React.FC<MainProps> = ({
   const shot = SHOTS.find((item) => f >= item.from && f < item.to);
   return (
     <AbsoluteFill style={{ background: "#E4E2DE" }}>
-      {shot ? <shot.El f={f} /> : null}
+      <ShotOwnsNoCaptions.Provider value={true}>{shot ? <shot.El f={f} /> : null}</ShotOwnsNoCaptions.Provider>
       {subs ? <SubsA cues={CUES} /> : null}
       {voice ? SEGMENTS.map((seg) => (
         <Sequence key={seg.id} name={`人声 ${seg.id}`} from={seg.from}

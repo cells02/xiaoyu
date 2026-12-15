@@ -59,7 +59,7 @@ export const FilmGrain: React.FC<{ amount?: number; id?: string; seed?: number }
 };
 
 /** children 应铺满且有底色；ca 为边缘处红蓝偏移的像素数。 */
-export const LensFx: React.FC<LensFxProps> = ({ children, ca = 5.5, vig = 0.5, grain = 0.028, edgeBlur = 2, id = "lens" }) => {
+export const LensFx: React.FC<LensFxProps> = ({ children, ca = 0, vig = 0.25, grain = 0, edgeBlur = 0, id = "lens" }) => {
   const { width, height } = useVideoConfig();
   const reactId = useId();
   const fid = filterName(`${id}-ca-${reactId}`);
@@ -100,7 +100,7 @@ export type LensFx2Props = LensFxProps & {
 };
 
 /** pull 默认 0；需要边缘几何拉扯时再逐帧推高，避免影响边缘文字。 */
-export const LensFx2: React.FC<LensFx2Props> = ({ children, id = "lens2", ca = 6, vig = 0.55, grain = 0.03, edgeBlur = 3.2, bloom = 0.45, pull = 0, leak = 0, leakAt = [0.08, 0.12], leakColor = "255,170,90" }) => {
+export const LensFx2: React.FC<LensFx2Props> = ({ children, id = "lens2", ca = 0, vig = 0.25, grain = 0, edgeBlur = 0, bloom = 0, pull = 0, leak = 0, leakAt = [0.08, 0.12], leakColor = "255,170,90" }) => {
   const { width, height } = useVideoConfig();
   const reactId = useId();
   const fid = filterName(`${id}-pull-${reactId}`);
